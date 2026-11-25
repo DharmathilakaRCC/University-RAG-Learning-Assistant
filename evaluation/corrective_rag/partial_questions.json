@@ -1,0 +1,103 @@
+
+[
+  {
+    "question_id": "P-Q01",
+    "question": "What is a corpus in NLP, and how many students are currently enrolled in NSBM's Data Science degree?",
+    "supported_part": "What is a corpus in NLP?",
+    "unsupported_part": "How many students are currently enrolled in NSBM's Data Science degree?",
+    "expected_answer": "A corpus is a large, structured collection of texts stored digitally and used for training and testing NLP models. The lecture does not provide current student enrolment figures.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [14],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q02",
+    "question": "What is tokenization in NLP, and which Python library is currently the most popular for tokenization?",
+    "supported_part": "What is tokenization in NLP?",
+    "unsupported_part": "Which Python library is currently the most popular for tokenization?",
+    "expected_answer": "Tokenization is the process of breaking text into smaller units called tokens, such as words, sub-words or sentences. The lecture does not identify the currently most popular Python tokenization library.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [18],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q03",
+    "question": "What are activation functions, and which activation function does the latest ChatGPT model use internally?",
+    "supported_part": "What are activation functions?",
+    "unsupported_part": "Which activation function does the latest ChatGPT model use internally?",
+    "expected_answer": "Activation functions introduce non-linearity into neural networks. The lecture discusses Sigmoid, Tanh, ReLU, GELU and SwiGLU. It does not specify the activation function used internally by the latest ChatGPT model.",
+    "source_document": "Week 2.pdf",
+    "source_pages": [10],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q04",
+    "question": "What are the key internal components of a Transformer LLM, and what is the current parameter count of OpenAI's latest GPT model?",
+    "supported_part": "What are the key internal components of a Transformer LLM?",
+    "unsupported_part": "What is the current parameter count of OpenAI's latest GPT model?",
+    "expected_answer": "The key components are the tokenizer, language modelling head (LM head), and a stack of Transformer blocks. The lecture does not provide the current parameter count of OpenAI's latest GPT model.",
+    "source_document": "Week 3.pdf",
+    "source_pages": [10],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q05",
+    "question": "What is the attention mechanism in Transformers, and what is the current market share of Transformer-based AI models?",
+    "supported_part": "What is the attention mechanism in Transformers?",
+    "unsupported_part": "What is the current market share of Transformer-based AI models?",
+    "expected_answer": "The attention mechanism allows a Transformer to incorporate context while processing a specific token. The lecture does not provide current market-share statistics for Transformer-based AI models.",
+    "source_document": "Week 3.pdf",
+    "source_pages": [18],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q06",
+    "question": "What are supervised fine-tuning and preference tuning, and what is the current OpenAI API price per million tokens?",
+    "supported_part": "What are supervised fine-tuning and preference tuning?",
+    "unsupported_part": "What is the current OpenAI API price per million tokens?",
+    "expected_answer": "Supervised fine-tuning and preference tuning are two common fine-tuning methods discussed in the lecture. The lecture does not provide current OpenAI API pricing.",
+    "source_document": "Week 4.pdf",
+    "source_pages": [23],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q07",
+    "question": "What is Parameter-Efficient Fine-Tuning (PEFT), and which commercial AI provider currently offers the cheapest fine-tuning service?",
+    "supported_part": "What is Parameter-Efficient Fine-Tuning (PEFT)?",
+    "unsupported_part": "Which commercial AI provider currently offers the cheapest fine-tuning service?",
+    "expected_answer": "PEFT adapts a pretrained model by training fewer parameters rather than updating all model parameters. The lecture does not provide a current price comparison of commercial fine-tuning providers.",
+    "source_document": "Week 4.pdf",
+    "source_pages": [27],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q08",
+    "question": "What is Retrieval-Augmented Generation (RAG), and which company currently offers the cheapest commercial RAG platform?",
+    "supported_part": "What is Retrieval-Augmented Generation (RAG)?",
+    "unsupported_part": "Which company currently offers the cheapest commercial RAG platform?",
+    "expected_answer": "RAG combines a retrieval system with a language model. Relevant documents are retrieved at inference time and used as context to generate grounded responses. The lecture does not provide a current commercial RAG platform price comparison.",
+    "source_document": "Week 5.pdf",
+    "source_pages": [7],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q09",
+    "question": "What is a vector database, and what is the current market share of ChromaDB?",
+    "supported_part": "What is a vector database?",
+    "unsupported_part": "What is the current market share of ChromaDB?",
+    "expected_answer": "A vector database stores and searches numerical representations of data called vectors or embeddings based on similarity. The lecture does not provide current market-share statistics for ChromaDB.",
+    "source_document": "Week 5.pdf",
+    "source_pages": [15],
+    "expected_decision": "PARTIAL"
+  },
+  {
+    "question_id": "P-Q10",
+    "question": "What are the four main components of an AI agent, and what is tomorrow's weather forecast for Colombo?",
+    "supported_part": "What are the four main components of an AI agent?",
+    "unsupported_part": "What is tomorrow's weather forecast for Colombo?",
+    "expected_answer": "The four main components of an AI agent are Perceive, Reason, Act and Remember. The lecture does not provide a weather forecast for Colombo.",
+    "source_document": "Week 6.pdf",
+    "source_pages": [4],
+    "expected_decision": "PARTIAL"
+  }
+]

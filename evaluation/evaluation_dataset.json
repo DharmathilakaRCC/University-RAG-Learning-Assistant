@@ -1,0 +1,730 @@
+[
+  {
+    "question_id": "W1-Q01",
+    "week": 1,
+    "question": "What is a corpus in NLP?",
+    "expected_answer": "A corpus is a large, structured collection of texts stored digitally and used for training and testing NLP models.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [14],
+    "question_type": "definition",
+    "difficulty": "easy",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q02",
+    "week": 1,
+    "question": "What is text preprocessing and why is it needed?",
+    "expected_answer": "Text preprocessing transforms raw text into a structured and meaningful form by reducing noise, unnecessary symbols and inconsistent formatting.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [16],
+    "question_type": "conceptual",
+    "difficulty": "easy",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q03",
+    "week": 1,
+    "question": "Name four text-cleaning techniques discussed in the lecture.",
+    "expected_answer": "Lowercasing, removing punctuation and special characters, removing HTML tags and URLs, and expanding contractions.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [17],
+    "question_type": "factual",
+    "difficulty": "easy",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q04",
+    "week": 1,
+    "question": "What is tokenization?",
+    "expected_answer": "Tokenization is the process of breaking text into smaller units called tokens. A token can be a word, sub-word or sentence.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [18],
+    "question_type": "definition",
+    "difficulty": "easy",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q05",
+    "week": 1,
+    "question": "What are the four types of tokenization discussed in the lecture?",
+    "expected_answer": "Sentence-level, word-level, character-level and sub-word tokenization.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [19],
+    "question_type": "factual",
+    "difficulty": "easy",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q06",
+    "week": 1,
+    "question": "How does sub-word tokenization handle a word that the model has never encountered?",
+    "expected_answer": "It breaks the unfamiliar word into smaller, frequently occurring sub-units, allowing the model to process and infer its meaning.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [20],
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q07",
+    "week": 1,
+    "question": "What are stop words?",
+    "expected_answer": "Stop words are common words that carry little meaning and are typically removed to reduce noise and improve model efficiency. Stop-word lists are language-specific.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [21],
+    "question_type": "definition",
+    "difficulty": "easy",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q08",
+    "week": 1,
+    "question": "What is the difference between stemming and lemmatization?",
+    "expected_answer": "Stemming reduces words to root forms and may produce non-words, whereas lemmatization reduces words to valid dictionary forms.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [22],
+    "question_type": "comparison",
+    "difficulty": "medium",
+    "answerable": true
+  }
+
+    ,
+  {
+    "question_id": "W1-Q09",
+    "week": 1,
+    "question": "What are the main limitations of the Bag of Words (BoW) model?",
+    "expected_answer": "BoW does not capture word semantics or word order and produces sparse vectors.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [29],
+    "question_type": "conceptual",
+    "difficulty": "medium",
+    "answerable": true
+  },
+  {
+    "question_id": "W1-Q10",
+    "week": 1,
+    "question": "What is the difference between CBOW and Skip-gram in Word2Vec?",
+    "expected_answer": "CBOW predicts a target word from its surrounding context, while Skip-gram predicts surrounding context words from a target word.",
+    "source_document": "Week 1.pdf",
+    "source_pages": [33],
+    "question_type": "comparison",
+    "difficulty": "medium",
+    "answerable": true
+  }
+,
+{
+  "question_id": "W2-Q01",
+  "week": 2,
+  "question": "What is the mathematical formula for the output of an artificial neuron?",
+  "expected_answer": "The output is the activation function applied to the weighted sum of inputs plus bias: activation(sum of wi multiplied by xi plus b).",
+  "source_document": "Week 2.pdf",
+  "source_pages": [5],
+  "question_type": "factual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q02",
+  "week": 2,
+  "question": "Why are activation functions necessary in neural networks?",
+  "expected_answer": "Activation functions introduce non-linearity. Without them, stacking multiple layers would be equivalent to a single linear layer.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [5],
+  "question_type": "conceptual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q03",
+  "week": 2,
+  "question": "Compare Sigmoid, Tanh, ReLU, GELU and SwiGLU based on their use in LLMs.",
+  "expected_answer": "Sigmoid is rarely used because it saturates; Tanh is associated with LSTMs; ReLU is considered legacy and can have the dying-neuron problem; GELU is used in BERT and GPT-2; SwiGLU is used in LLaMA and PaLM.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [10],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q04",
+  "week": 2,
+  "question": "Explain the forward pass through a two-layer MLP.",
+  "expected_answer": "The input passes through successive linear transformations and GELU activation functions. The final layer produces the output prediction.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [11],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q05",
+  "week": 2,
+  "question": "What are the four main stages of the neural network training loop?",
+  "expected_answer": "Forward pass, loss computation, backward pass and weight update.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [12],
+  "question_type": "factual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q06",
+  "week": 2,
+  "question": "How does the vanishing gradient problem affect neural network training, and what solutions are discussed in the lecture?",
+  "expected_answer": "Gradients become very small as they propagate through successive layers, making learning difficult. The lecture identifies GELU, residual connections and LayerNorm as solutions.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [12],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q07",
+  "week": 2,
+  "question": "Compare MLPs, RNNs and Transformers in terms of sequence processing and parallelisation.",
+  "expected_answer": "MLPs handle fixed inputs, RNNs process sequences step by step and cannot process sequence positions fully in parallel, while Transformers use self-attention to process all positions together.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [13, 15],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q08",
+  "week": 2,
+  "question": "What are the roles of Query, Key and Value in self-attention?",
+  "expected_answer": "Query represents what a token is looking for, Key represents the information used to calculate relevance, and Value contains the information combined using attention weights.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [16],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q09",
+  "week": 2,
+  "question": "What different types of relationships can multi-head attention learn?",
+  "expected_answer": "Different attention heads can learn syntactic relationships, coreference, local context and long-range semantic dependencies.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [18],
+  "question_type": "factual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W2-Q10",
+  "week": 2,
+  "question": "Why are positional encodings necessary in Transformers?",
+  "expected_answer": "Self-attention is permutation-invariant and does not inherently represent token order. Positional encodings inject sequence-order information into token embeddings.",
+  "source_document": "Week 2.pdf",
+  "source_pages": [29],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+}
+
+,
+{
+  "question_id": "W3-Q01",
+  "week": 3,
+  "question": "How does an LLM generate text?",
+  "expected_answer": "An LLM generates text one token at a time. Each token-generation step involves a forward pass through the model.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [8],
+  "question_type": "conceptual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q02",
+  "week": 3,
+  "question": "What is autoregressive generation?",
+  "expected_answer": "After generating a token, the model appends that token to the input prompt and uses the updated prompt to generate the next token.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [9],
+  "question_type": "definition",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q03",
+  "week": 3,
+  "question": "What are the roles of the tokenizer and embeddings in an LLM?",
+  "expected_answer": "The tokenizer contains a vocabulary of tokens and converts input text into tokens. The model has a vector representation associated with each token in the vocabulary.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [11],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q04",
+  "week": 3,
+  "question": "What is the purpose of the Language Model (LM) head?",
+  "expected_answer": "The LM head is a neural network layer that produces a probability distribution over possible next tokens.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [12],
+  "question_type": "factual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q05",
+  "week": 3,
+  "question": "What is greedy decoding?",
+  "expected_answer": "Greedy decoding selects the token with the highest probability from the model's output probability distribution.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [13],
+  "question_type": "definition",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q06",
+  "week": 3,
+  "question": "What is context length in an LLM?",
+  "expected_answer": "Context length is the limit on how many tokens a model can process at once.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [14],
+  "question_type": "definition",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q07",
+  "week": 3,
+  "question": "Why do LLMs use caching?",
+  "expected_answer": "Caching stores the results of previous calculations so the model does not need to repeat those calculations during subsequent generation steps.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [15],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q08",
+  "week": 3,
+  "question": "Differentiate the roles of the attention layer and the feed-forward layer in a Transformer block.",
+  "expected_answer": "The attention layer incorporates relevant information from other input tokens and positions, while the feed-forward layer houses most of the model's processing capacity.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [17],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q09",
+  "week": 3,
+  "question": "What is the difference between an encoder and a decoder in Transformer architecture?",
+  "expected_answer": "An encoder reads input text and creates a representation, while a decoder generates text one token at a time.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [19],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W3-Q10",
+  "week": 3,
+  "question": "Compare Masked Language Modeling, Causal Language Modeling and Span Corruption.",
+  "expected_answer": "Masked Language Modeling hides individual words or tokens and predicts them using surrounding context. Causal Language Modeling predicts the next token using previous tokens. Span Corruption removes a consecutive span of tokens and trains the model to reconstruct it.",
+  "source_document": "Week 3.pdf",
+  "source_pages": [24, 25, 26, 27],
+  "question_type": "comparison",
+  "difficulty": "hard",
+  "answerable": true
+}
+
+,
+{
+  "question_id": "W4-Q01",
+  "week": 4,
+  "question": "What is a prompt in the context of Large Language Models?",
+  "expected_answer": "A prompt is an instruction or question given to an AI tool to obtain a response.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [4],
+  "question_type": "definition",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q02",
+  "week": 4,
+  "question": "What is prompt chaining?",
+  "expected_answer": "Prompt chaining breaks a problem into multiple connected prompts instead of solving everything within a single prompt. It can be useful for response validation and writing stories.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [18],
+  "question_type": "definition",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q03",
+  "week": 4,
+  "question": "What is the difference between prompt engineering and fine-tuning?",
+  "expected_answer": "Prompt engineering designs prompts or templates to guide a model's output, whereas fine-tuning trains a model using suitable examples to improve its performance on a specialised task.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [21, 22],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q04",
+  "week": 4,
+  "question": "When should fine-tuning be considered instead of prompt engineering?",
+  "expected_answer": "Fine-tuning is worth considering when prompt engineering consistently fails to achieve the required output quality, even with examples, or when a task requires domain-specific knowledge.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [21, 22],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q05",
+  "week": 4,
+  "question": "What are two common fine-tuning methods discussed in the lecture?",
+  "expected_answer": "Supervised fine-tuning and preference tuning.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [23],
+  "question_type": "factual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q06",
+  "week": 4,
+  "question": "What is Parameter-Efficient Fine-Tuning (PEFT)?",
+  "expected_answer": "PEFT adapts a pretrained model by training a smaller number of parameters rather than updating all the model's parameters.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [27],
+  "question_type": "definition",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q07",
+  "week": 4,
+  "question": "How do adapters work during fine-tuning?",
+  "expected_answer": "Adapters are small additional modules inserted into a pretrained Transformer model. The original model weights remain frozen while only the adapter parameters are trained.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [27],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q08",
+  "week": 4,
+  "question": "How does Low-Rank Adaptation (LoRA) reduce the cost of fine-tuning?",
+  "expected_answer": "LoRA fine-tunes a small subset of the model's parameters rather than updating all parameters. For example, it can target the Query and Value weight matrices in Transformer layers.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [28],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q09",
+  "week": 4,
+  "question": "What is the difference between LoRA and QLoRA?",
+  "expected_answer": "LoRA reduces the number of parameters that need to be trained. QLoRA combines LoRA with quantization, which reduces the memory required by the pretrained model.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [28, 31, 34],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W4-Q10",
+  "week": 4,
+  "question": "Name four word-level or text-generation evaluation metrics discussed in the lecture.",
+  "expected_answer": "Perplexity, ROUGE, BLEU and BERTScore.",
+  "source_document": "Week 4.pdf",
+  "source_pages": [36],
+  "question_type": "factual",
+  "difficulty": "easy",
+  "answerable": true
+}
+
+,
+{
+  "question_id": "W5-Q01",
+  "week": 5,
+  "question": "Why do Large Language Models need external knowledge?",
+  "expected_answer": "LLMs have a fixed knowledge cutoff, lack access to private data, may hallucinate plausible but incorrect facts, and cannot inherently provide citations to specific sources.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [5],
+  "question_type": "conceptual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q02",
+  "week": 5,
+  "question": "What is Retrieval-Augmented Generation (RAG)?",
+  "expected_answer": "RAG combines a retrieval system with a language model. It retrieves relevant documents at inference time and uses them as context to generate accurate, grounded responses instead of relying only on the model's internal knowledge.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [7],
+  "question_type": "definition",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q03",
+  "week": 5,
+  "question": "What are the four main steps of the RAG process?",
+  "expected_answer": "The four steps are indexing, retrieval, augmentation and generation. Indexing is performed once, while retrieval, augmentation and generation are repeated for each user query.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [7],
+  "question_type": "factual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q04",
+  "week": 5,
+  "question": "Explain the four stages of document indexing or ingestion in RAG.",
+  "expected_answer": "The stages are parsing to extract text from documents, chunking to split text into meaningful segments, encoding chunks into dense vector embeddings, and storing those embeddings in a vector database.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [8],
+  "question_type": "process",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q05",
+  "week": 5,
+  "question": "What is the difference between fixed-size chunking and semantic chunking?",
+  "expected_answer": "Fixed-size chunking divides text into segments of predetermined sizes, while semantic chunking uses embeddings to detect topic shifts and create boundaries between more coherent sections.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [9, 12],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q06",
+  "week": 5,
+  "question": "What are text embeddings and how do they support semantic search?",
+  "expected_answer": "Embeddings convert text into dense numerical vectors that capture semantic meaning. Documents with similar meanings are located near each other in vector space, allowing semantic search beyond exact keyword matching.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [17],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q07",
+  "week": 5,
+  "question": "What is a vector database and name three examples discussed in the lecture.",
+  "expected_answer": "A vector database is a specialised database designed to store and search numerical representations of data called vectors or embeddings based on similarity. Examples include Chroma, FAISS and Pinecone.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [15],
+  "question_type": "definition",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q08",
+  "week": 5,
+  "question": "Compare sparse retrieval, dense retrieval and hybrid retrieval.",
+  "expected_answer": "Sparse retrieval such as BM25 uses keyword matching and is effective for exact terms. Dense retrieval uses embedding similarity to capture semantic meaning and paraphrases. Hybrid retrieval combines sparse and dense retrieval scores to benefit from both approaches.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [18, 19, 20],
+  "question_type": "comparison",
+  "difficulty": "hard",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q09",
+  "week": 5,
+  "question": "What is reranking in RAG and why is it useful?",
+  "expected_answer": "Reranking reorders retrieved documents or chunks according to their relevance to the user's question before passing them to the LLM. It is useful when the knowledge base contains many documents, questions require precise information, or irrelevant context needs to be reduced.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [26],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W5-Q10",
+  "week": 5,
+  "question": "What is the difference between query expansion and multi-hop retrieval?",
+  "expected_answer": "Query expansion generates alternative versions of the original question to improve retrieval when the user's wording differs from the document terminology. Multi-hop retrieval iteratively retrieves information, using the first answer to inform the next retrieval.",
+  "source_document": "Week 5.pdf",
+  "source_pages": [27, 28],
+  "question_type": "comparison",
+  "difficulty": "hard",
+  "answerable": true
+}
+
+,
+{
+  "question_id": "W6-Q01",
+  "week": 6,
+  "question": "What is the difference between a single-turn chatbot and an autonomous agent?",
+  "expected_answer": "A single-turn chatbot responds to one prompt without memory or tools. An autonomous agent can pursue long-term goals using planning, actions, memory and self-direction.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [3],
+  "question_type": "comparison",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q02",
+  "week": 6,
+  "question": "What is an AI agent?",
+  "expected_answer": "An AI agent is an LLM-powered system that perceives its environment, makes decisions, takes actions through tools and iterates towards a goal without requiring a human to specify every step.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [4],
+  "question_type": "definition",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q03",
+  "week": 6,
+  "question": "What are the four main components of an AI agent?",
+  "expected_answer": "The four components are Perceive, Reason, Act and Remember. Perceive receives observations, Reason decides the next action, Act executes actions and Remember stores short-term or long-term information.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [5],
+  "question_type": "factual",
+  "difficulty": "easy",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q04",
+  "week": 6,
+  "question": "How does function calling work in an LLM-powered system?",
+  "expected_answer": "The user provides a prompt, the LLM decides whether to call an external function, the host application executes the function and returns its result, and the LLM uses that result to compose a natural-language response. The LLM does not directly execute the code.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [5],
+  "question_type": "process",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q05",
+  "week": 6,
+  "question": "What is the ReAct framework?",
+  "expected_answer": "ReAct, meaning Reasoning and Acting, interleaves Thought, Action and Observation steps. The model reasons about what to do, performs an action, observes the result and repeats until the task is complete or the maximum number of steps is reached.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [6],
+  "question_type": "definition",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q06",
+  "week": 6,
+  "question": "Explain how a ReAct agent solves a multi-step question using the lecture example.",
+  "expected_answer": "For the question about the capital of the country with the highest HDI, the agent first searches for the country with the highest HDI, observes that it is Switzerland, then searches for Switzerland's capital and returns Bern.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [7],
+  "question_type": "multi_hop",
+  "difficulty": "hard",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q07",
+  "week": 6,
+  "question": "Compare LangChain, LangGraph and AutoGen.",
+  "expected_answer": "LangChain provides modular chains, agents, memory and tool integrations for rapid prototyping. LangGraph builds stateful, cyclic workflows using directed graphs. AutoGen is a Microsoft framework in which multiple LLM agents converse and collaborate to solve tasks.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [8],
+  "question_type": "comparison",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q08",
+  "week": 6,
+  "question": "How does CrewAI organise multiple AI agents?",
+  "expected_answer": "CrewAI assigns agents specific roles, goals and tools, such as researcher and writer, and orchestrates them together as a crew.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [8],
+  "question_type": "conceptual",
+  "difficulty": "medium",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q09",
+  "week": 6,
+  "question": "What are the main components of LangChain Agent Architecture?",
+  "expected_answer": "The architecture includes an LLM or chat model as the reasoning engine, tools implemented as Python functions, a prompt template containing instructions and tool descriptions, memory for conversation context, and an Agent Executor that runs the Thought-Action-Observation loop.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [9],
+  "question_type": "factual",
+  "difficulty": "hard",
+  "answerable": true
+},
+{
+  "question_id": "W6-Q10",
+  "week": 6,
+  "question": "What metrics and safeguards are used to evaluate AI agents?",
+  "expected_answer": "Performance metrics include task completion rate, tool accuracy, step efficiency, latency and cost. Safety measures include preventing hallucinated tool arguments, protection against prompt injection, maximum-iteration guards against infinite loops and human approval checkpoints for irreversible actions.",
+  "source_document": "Week 6.pdf",
+  "source_pages": [10],
+  "question_type": "conceptual",
+  "difficulty": "hard",
+  "answerable": true
+}
+
+,
+{
+  "question_id": "UA-Q01",
+  "week": null,
+  "question": "What food is being served in the NSBM cafeteria for lunch today?",
+  "expected_answer": null,
+  "source_document": null,
+  "source_pages": [],
+  "question_type": "unanswerable",
+  "difficulty": "easy",
+  "answerable": false
+},
+{
+  "question_id": "UA-Q02",
+  "week": null,
+  "question": "What is the personal mobile phone number of the lecturer teaching this module?",
+  "expected_answer": null,
+  "source_document": null,
+  "source_pages": [],
+  "question_type": "unanswerable",
+  "difficulty": "easy",
+  "answerable": false
+},
+{
+  "question_id": "UA-Q03",
+  "week": null,
+  "question": "What exact date will the final examination for PUSL3205 take place?",
+  "expected_answer": null,
+  "source_document": null,
+  "source_pages": [],
+  "question_type": "unanswerable",
+  "difficulty": "medium",
+  "answerable": false
+},
+{
+  "question_id": "UA-Q04",
+  "week": null,
+  "question": "What is the current tuition fee for the BSc (Hons) Data Science degree at NSBM?",
+  "expected_answer": null,
+  "source_document": null,
+  "source_pages": [],
+  "question_type": "unanswerable",
+  "difficulty": "medium",
+  "answerable": false
+},
+{
+  "question_id": "UA-Q05",
+  "week": null,
+  "question": "What was the average examination mark obtained by students in the previous PUSL3205 cohort?",
+  "expected_answer": null,
+  "source_document": null,
+  "source_pages": [],
+  "question_type": "unanswerable",
+  "difficulty": "hard",
+  "answerable": false
+}
+]

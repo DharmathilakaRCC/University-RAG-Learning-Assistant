@@ -1,0 +1,36 @@
+@'
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Private lecture materials
+data/documents/
+*.pdf
+
+# ChromaDB
+vectorstore/
+
+# Evaluation outputs
+evaluation/results/
+evaluation/corrective_rag/results/
+
+# Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+credentials.json
+token.pickle
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding UTF8 .gitignore
