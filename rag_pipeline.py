@@ -10,9 +10,7 @@ Components:
 - Llama 3.2
 - Lecture Selection
 - Evidence Relevance Checking
-- Partial Evidence Handling
 - Grounded Answer Generation
-- Source-Based Citations
 """
 
 import re
@@ -76,7 +74,8 @@ def initialize_vectorstore(embeddings):
     if not Path(VECTORSTORE_DIR).exists():
 
         raise FileNotFoundError(
-            "Vector database not found. Run ingest.py first."
+            "Vector database not found. "
+            "Run ingest.py first."
         )
 
     vectorstore = Chroma(
@@ -93,7 +92,9 @@ def initialize_vectorstore(embeddings):
             "The vector database is empty."
         )
 
-    print(f"Connected to ChromaDB. Total chunks: {count}")
+    print(
+        f"Connected to ChromaDB. Total chunks: {count}"
+    )
 
     return vectorstore
 
@@ -167,8 +168,15 @@ def remove_duplicates(documents):
 
     for doc in documents:
 
-        source = doc.metadata.get("source", "unknown")
-        page = doc.metadata.get("page", "unknown")
+        source = doc.metadata.get(
+            "source",
+            "unknown"
+        )
+
+        page = doc.metadata.get(
+            "page",
+            "unknown"
+        )
 
         key = (source, page)
 
@@ -205,7 +213,9 @@ def retrieve_documents(
             filter=search_filter
         )
 
-        print(f"Selected lectures: {selected_sources}")
+        print(
+            f"Selected lectures: {selected_sources}"
+        )
 
     else:
 
@@ -216,13 +226,21 @@ def retrieve_documents(
 
         print("Searching all available lectures.")
 
-    print(f"Retrieved {len(documents)} candidate documents.")
+    print(
+        f"Retrieved {len(documents)} candidate documents."
+    )
 
-    documents = filter_irrelevant_documents(documents)
+    documents = filter_irrelevant_documents(
+        documents
+    )
 
-    documents = remove_duplicates(documents)
+    documents = remove_duplicates(
+        documents
+    )
 
-    print(f"After filtering: {len(documents)} documents.")
+    print(
+        f"After filtering: {len(documents)} documents."
+    )
 
     return documents
 
@@ -266,7 +284,9 @@ def rerank_documents(
 
     selected = ranked_documents[:FINAL_K]
 
-    print(f"Selected {len(selected)} documents.")
+    print(
+        f"Selected {len(selected)} documents."
+    )
 
     return selected
 
@@ -287,10 +307,16 @@ def prepare_context(ranked_documents):
         doc = result["document"]
 
         source = Path(
-            doc.metadata.get("source", "Unknown")
+            doc.metadata.get(
+                "source",
+                "Unknown"
+            )
         ).name
 
-        page = doc.metadata.get("page", "Unknown")
+        page = doc.metadata.get(
+            "page",
+            "Unknown"
+        )
 
         context_parts.append(
             f"""
@@ -306,6 +332,7 @@ LECTURE CONTENT:
     return "\n".join(context_parts)
 
 
+
 # ==================================================
 # 10. CORRECTIVE RAG - EVIDENCE RELEVANCE CHECKER
 # ==================================================
@@ -315,19 +342,20 @@ def check_evidence_relevance(
     question,
     ranked_documents
 ):
-
     """
-    Evaluates whether retrieved lecture evidence supports
-    all, some, or none of the student's question.
+    Evaluates whether retrieved lecture evidence
+    supports all, some, or none of the student's question.
 
     Returns:
         (True, explanation) for SUFFICIENT evidence.
         (True, explanation) for PARTIAL evidence.
         (False, explanation) for INSUFFICIENT evidence.
+
+    PARTIAL evidence is allowed to continue to answer
+    generation so supported parts can be answered.
     """
 
     if not ranked_documents:
-
         return (
             False,
             "INSUFFICIENT: No lecture evidence was retrieved."
@@ -339,7 +367,6 @@ def check_evidence_relevance(
         ranked_documents,
         start=1
     ):
-
         doc = result["document"]
 
         source = Path(
@@ -362,11 +389,10 @@ Content:
     evidence_text = "\n".join(evidence_parts)
 
     grading_prompt = f"""
-You are a strict evidence evaluator for a
-University AI Learning Assistant.
+You are an evidence evaluator for a University AI Learning Assistant.
 
-Your task is to evaluate whether the retrieved
-university lecture passages support the student's question.
+Your task is to determine whether the retrieved university lecture
+passages contain enough information to answer the student's actual question.
 
 STUDENT QUESTION:
 {question}
@@ -374,144 +400,148 @@ STUDENT QUESTION:
 RETRIEVED LECTURE EVIDENCE:
 {evidence_text}
 
+EVALUATION INSTRUCTIONS:
 
-IMPORTANT EVALUATION PROCESS:
+STEP 1: UNDERSTAND THE QUESTION
 
-STEP 1: BREAK DOWN THE QUESTION
+Identify the specific information the student is requesting.
 
-Identify every individual question or information request.
+Break the question into separate parts only when it genuinely asks
+for multiple independent pieces of information.
 
-For example:
+Do not invent additional requirements, subquestions, or details
+that the student did not request.
 
-Question:
-"What are the key components of a Transformer in NLP,
-and how much does ChatGPT cost per month?"
+STEP 2: ASSESS THE EVIDENCE
 
-There are TWO separate parts:
+Evaluate whether the retrieved lecture passages provide relevant
+information that answers each requested part.
 
-PART A:
-What are the key components of a Transformer in NLP?
+Apply these rules:
 
-PART B:
-How much does ChatGPT cost per month?
+- Accept equivalent meanings, synonyms, abbreviations,
+  and different wording.
+- Consider information across ALL retrieved passages together.
+- A relevant explanation does not need to use exactly the same
+  words as the question.
+- A general question can be answered by a sufficiently relevant
+  general explanation.
+- Do not demand additional examples, applications, advantages,
+  disadvantages, or technical details unless the student asks for them.
+- Do not assume information that is not supported by the passages.
+- Do not use general knowledge to fill gaps.
+- Do not treat keyword overlap alone as evidence of support.
+- Do not reject evidence simply because it explains a concept
+  using different terminology.
 
-
-STEP 2: EVALUATE EACH PART SEPARATELY
-
-For every part, determine whether the retrieved lecture
-evidence directly supports an answer.
-
-Accept equivalent meanings, synonyms, abbreviations,
-and different wording.
-
-Do not consider a topic supported merely because
-the same keywords appear in the evidence.
-
-The actual meaning must support the answer.
-
-
-STEP 3: SELECT THE CORRECT CLASSIFICATION
+STEP 3: CLASSIFY THE EVIDENCE
 
 SUFFICIENT:
 
-Use SUFFICIENT only when ALL parts of the student's
-question are supported by the lecture evidence.
+Choose SUFFICIENT when the retrieved lecture evidence adequately
+answers all the information requested in the question.
+
+The evidence does not need to contain every possible detail
+about the topic. It only needs to address what the student asked.
 
 PARTIAL:
 
-Use PARTIAL when AT LEAST ONE part is supported
-and AT LEAST ONE other part is unsupported.
+Choose PARTIAL when the evidence adequately answers at least
+one requested part but does not adequately answer another part.
 
-IMPORTANT:
-If the lecture supports the Transformer components
-but does not contain ChatGPT pricing information,
-the correct decision is PARTIAL.
-
-Do NOT classify this situation as INSUFFICIENT.
+Clearly identify which parts are supported and which are missing.
 
 INSUFFICIENT:
 
-Use INSUFFICIENT only when NONE of the student's
-question parts are meaningfully supported.
+Choose INSUFFICIENT when none of the requested information
+can be meaningfully answered using the retrieved lecture evidence.
 
-A question with one supported part and one unsupported
-part MUST be classified as PARTIAL.
+Irrelevant passages and keyword matches do not count as support.
 
+STEP 4: CHECK YOUR DECISION
 
-EXAMPLE 1:
+Before selecting a classification, verify:
+
+1. Did I understand what the student actually asked?
+2. Did I consider all retrieved evidence together?
+3. Did I avoid adding requirements that were not requested?
+4. Does the evidence genuinely support the answer?
+5. Have I selected the correct classification?
+
+EXAMPLES:
+
+Example 1:
 
 Question:
-"What are Transformer components, and what is
-the monthly price of ChatGPT?"
+"What is a Transformer?"
 
 Evidence:
-The lecture explains Transformer components.
-It does not discuss ChatGPT subscription prices.
+The lecture explains the Transformer architecture and its purpose.
 
-Correct decision:
+Decision:
+SUFFICIENT
+
+Reason:
+The lecture provides a relevant explanation of the Transformer.
+
+Example 2:
+
+Question:
+"What are the Transformer components, and what is the monthly price of ChatGPT?"
+
+Evidence:
+The lecture explains Transformer components but does not discuss
+ChatGPT pricing.
+
+Decision:
 PARTIAL
 
 Reason:
-Transformer components are supported.
-ChatGPT subscription pricing is not covered.
+Transformer components are supported, but ChatGPT pricing is not covered.
 
-
-EXAMPLE 2:
-
-Question:
-"What is tokenization and what is NLP?"
-
-Evidence:
-The lecture explains both concepts.
-
-Correct decision:
-SUFFICIENT
-
-
-EXAMPLE 3:
+Example 3:
 
 Question:
 "What is the weather in Colombo tomorrow?"
 
 Evidence:
-The lecture contains information about Transformers
-and Natural Language Processing only.
+The lecture discusses Transformers and Natural Language Processing.
 
-Correct decision:
+Decision:
 INSUFFICIENT
 
+Reason:
+The retrieved lecture evidence does not address the requested weather information.
 
-FINAL RULES:
+FINAL REQUIREMENTS:
 
-1. Evaluate every part separately.
-2. Do not use general knowledge to fill missing information.
-3. Accept equivalent meanings and terminology.
-4. Do not reject relevant evidence because of different wording.
-5. Do not classify partially supported questions as insufficient.
-6. Base your decision only on the supplied lecture evidence.
-
+- Evaluate the actual question, not an expanded version of it.
+- Use only the supplied lecture evidence.
+- Consider all retrieved passages together.
+- Be consistent and objective.
+- Never invent missing information.
+- Never classify a genuinely partially supported question as INSUFFICIENT.
 
 OUTPUT FORMAT:
 
 DECISION: SUFFICIENT
-REASON: Explain why all question parts are supported.
+REASON: Briefly explain how the evidence supports the requested information.
 
 OR
 
 DECISION: PARTIAL
-REASON: Identify the supported and unsupported parts.
+REASON: Identify the supported and unsupported information.
 
 OR
 
 DECISION: INSUFFICIENT
-REASON: Explain why none of the question is supported.
+REASON: Explain why the retrieved evidence does not support the requested information.
 
 Return exactly one decision and one reason.
 Do not include additional decisions.
 """
 
     try:
-
         print("\nChecking evidence relevance...")
 
         response = llm.invoke(grading_prompt)
@@ -529,7 +559,6 @@ Do not include additional decisions.
         )
 
         if not match:
-
             return (
                 False,
                 "INSUFFICIENT: The evidence checker "
@@ -545,23 +574,18 @@ Do not include additional decisions.
         )
 
         if reason_match:
-
             reason = reason_match.group(1).strip()
-
         else:
-
             reason = "No explanation was provided."
 
         explanation = f"{decision}: {reason}"
 
         if decision in ["SUFFICIENT", "PARTIAL"]:
-
             return True, explanation
 
         return False, explanation
 
     except Exception as error:
-
         print("Evidence checking failed:", error)
 
         return (
@@ -571,8 +595,9 @@ Do not include additional decisions.
         )
 
 
+
 # ==================================================
-# 11. GENERATE GROUNDED ANSWER WITH CITATIONS
+# 11. GENERATE GROUNDED ANSWER
 # ==================================================
 
 def generate_answer(
@@ -581,72 +606,34 @@ def generate_answer(
     context
 ):
 
-    # Build a mapping between evidence numbers
-    # and their actual lecture filenames and pages.
-
-    evidence_map = {}
-
-    evidence_pattern = (
-        r"\[EVIDENCE (\d+)\]\s*"
-        r"\[SOURCE: (.*?)\]\s*"
-        r"\[PAGE: (.*?)\]"
-    )
-
-    matches = re.findall(
-        evidence_pattern,
-        context,
-        flags=re.IGNORECASE
-    )
-
-    for evidence_number, source, page in matches:
-
-        evidence_map[evidence_number] = {
-            "source": source.strip(),
-            "page": page.strip()
-        }
-
     prompt = f"""
 You are a University AI Learning Assistant.
 
 Answer the student's question using ONLY
-the university lecture evidence provided below.
+the university lecture evidence below.
 
 STRICT RULES:
 
-1. Use only information supported by the lecture evidence.
-2. Never invent facts, explanations, examples or definitions.
+1. Use only information supported by the evidence.
+2. Never invent facts or examples.
 3. Do not introduce unsupported outside knowledge.
-4. Answer supported parts of the question.
-5. Clearly identify information missing from the lectures.
-6. Explain concepts in simple, student-friendly language.
-7. Do not invent formulas or mathematical values.
+4. If the evidence does not contain enough
+   information, clearly explain what is missing.
+5. If only part of the question is supported,
+   answer that part and identify the unsupported part.
+6. Do not invent formulas or mathematical values.
+7. Explain concepts in simple student-friendly language.
 
-IMPORTANT CITATION RULES:
+CITATION RULES:
 
-8. Every factual explanation must have a citation.
+8. Support factual claims with citations.
+9. Use the actual source filename and page number.
+10. Use this citation format:
 
-9. Use the exact source filename and page number
-   provided in the evidence.
+    [Week 1.pdf, Page 14]
 
-10. Citations MUST follow this format:
-
-    [Week 3.pdf, Page 10]
-
-11. Do NOT write citations like:
-    (Evidence 1, Page 10)
-    [Evidence 1]
-    (Source 1)
-
-12. Do not invent filenames or page numbers.
-
-13. Place citations immediately after the
-    factual statements they support.
-
-14. If multiple sources support a statement,
-    include the relevant citations.
-
-15. Do not cite information that is not
-    supported by the lecture evidence.
+11. Never use EVIDENCE numbers as final citations.
+12. Never invent source filenames or page numbers.
 
 LECTURE EVIDENCE:
 
@@ -659,43 +646,13 @@ STUDENT QUESTION:
 Provide a clear, accurate and lecture-grounded answer.
 """
 
-    print("\nGenerating answer with Llama 3.2...")
+    print(
+        "\nGenerating answer with Llama 3.2..."
+    )
 
     response = llm.invoke(prompt)
 
-    answer = response.content.strip()
-
-    # ----------------------------------------------
-    # POST-PROCESS CITATIONS
-    # ----------------------------------------------
-
-    # Convert common evidence-number citations
-    # into actual lecture citations.
-
-    def replace_evidence_citation(match):
-
-        evidence_number = match.group(1)
-
-        if evidence_number not in evidence_map:
-
-            return match.group(0)
-
-        source_details = evidence_map[evidence_number]
-
-        source = source_details["source"]
-        page = source_details["page"]
-
-        return f"[{source}, Page {page}]"
-
-    answer = re.sub(
-        r"(?:\[|\()?Evidence\s+(\d+)"
-        r"(?:,\s*Page\s+\S+)?(?:\]|\))?",
-        replace_evidence_citation,
-        answer,
-        flags=re.IGNORECASE
-    )
-
-    return answer
+    return response.content
 
 
 # ==================================================
@@ -716,10 +673,16 @@ def display_sources(ranked_documents):
         doc = result["document"]
 
         source = Path(
-            doc.metadata.get("source", "Unknown")
+            doc.metadata.get(
+                "source",
+                "Unknown"
+            )
         ).name
 
-        page = doc.metadata.get("page", "Unknown")
+        page = doc.metadata.get(
+            "page",
+            "Unknown"
+        )
 
         print(
             f"{index}. {source} | Page {page} | "
@@ -745,7 +708,7 @@ def answer_question(
 
         return None
 
-    # STEP 1: RETRIEVE DOCUMENTS
+    # Step 1: Retrieve documents.
 
     documents = retrieve_documents(
         vectorstore,
@@ -755,11 +718,13 @@ def answer_question(
 
     if not documents:
 
-        print("No relevant lecture documents were retrieved.")
+        print(
+            "No relevant lecture documents were retrieved."
+        )
 
         return None
 
-    # STEP 2: RERANK DOCUMENTS
+    # Step 2: Rerank retrieved documents.
 
     ranked_documents = rerank_documents(
         reranker,
@@ -769,19 +734,23 @@ def answer_question(
 
     if not ranked_documents:
 
-        print("No suitable lecture evidence was found.")
+        print(
+            "No suitable lecture evidence was found."
+        )
 
         return None
 
-    # STEP 3: CHECK EVIDENCE RELEVANCE
+    # Step 3: Corrective RAG evidence check.
 
-    is_answerable, explanation = check_evidence_relevance(
-        llm,
-        question,
-        ranked_documents
+    is_sufficient, explanation = (
+        check_evidence_relevance(
+            llm,
+            question,
+            ranked_documents
+        )
     )
 
-    if not is_answerable:
+    if not is_sufficient:
 
         print("\nINSUFFICIENT LECTURE EVIDENCE")
         print(explanation)
@@ -793,11 +762,13 @@ def answer_question(
             "sources": ranked_documents
         }
 
-    # STEP 4: PREPARE CONTEXT
+    # Step 4: Prepare context.
 
-    context = prepare_context(ranked_documents)
+    context = prepare_context(
+        ranked_documents
+    )
 
-    # STEP 5: GENERATE GROUNDED ANSWER
+    # Step 5: Generate grounded answer.
 
     answer = generate_answer(
         llm,
@@ -810,9 +781,11 @@ def answer_question(
 
     print(answer)
 
-    # STEP 6: DISPLAY SOURCES
+    # Step 6: Display sources.
 
-    display_sources(ranked_documents)
+    display_sources(
+        ranked_documents
+    )
 
     return {
         "answer": answer,
@@ -834,11 +807,16 @@ def main():
 
     try:
 
-        embeddings, llm, reranker = initialize_models()
+        embeddings, llm, reranker = (
+            initialize_models()
+        )
 
-        vectorstore = initialize_vectorstore(embeddings)
+        vectorstore = initialize_vectorstore(
+            embeddings
+        )
 
         print("\nAssistant is ready!")
+
         print("\nType 'exit' to stop.")
 
         while True:
@@ -847,7 +825,10 @@ def main():
                 "\nAsk your university question: "
             )
 
-            if question.strip().lower() in ["exit", "quit"]:
+            if question.strip().lower() in [
+                "exit",
+                "quit"
+            ]:
 
                 print(
                     "Thank you for using the assistant!"

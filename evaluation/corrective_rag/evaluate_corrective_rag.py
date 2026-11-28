@@ -67,7 +67,7 @@ PARTIAL_DATASET = (
 RESULTS_DIR = (
     EVALUATION_DIR
     / "corrective_rag"
-    / "results"
+    / "experiment_2"
 )
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)

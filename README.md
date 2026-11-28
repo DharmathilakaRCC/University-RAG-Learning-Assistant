@@ -1,165 +1,93 @@
 # University AI Learning Assistant
 
-An AI-powered University Learning Assistant built using **Retrieval-Augmented Generation (RAG)**, Large Language Models (LLMs), semantic search and Corrective RAG techniques.
+An AI-powered university learning assistant that uses **Retrieval-Augmented Generation (RAG)** to answer student questions using university lecture materials.
 
-The system allows university students to ask questions about lecture materials and receive context-based answers supported by relevant lecture content and source references.
-
-This project explores how locally hosted AI models and retrieval-based techniques can improve access to university learning resources.
-
----
+The system retrieves relevant information from uploaded lecture documents, reranks the retrieved passages, evaluates evidence sufficiency, and generates answers grounded in the available learning materials.
 
 ## Project Overview
 
-University students often need to search through multiple lecture documents to find information relevant to their studies.
+The University AI Learning Assistant aims to help students understand university lecture content through a locally running AI assistant.
 
-This project aims to simplify that process by developing an AI-powered learning assistant that retrieves relevant information from lecture materials and generates answers using a local Large Language Model.
-
-The system combines:
-
-- Document ingestion and text processing
-- Semantic search and vector embeddings
-- Vector database storage
-- Cross-Encoder reranking
-- Retrieval-Augmented Generation
-- Evidence relevance checking
-- Corrective RAG evaluation
-
-The application is developed using Python and Streamlit, with locally hosted models through Ollama.
+Unlike a general-purpose chatbot, this application uses university learning materials as its knowledge source and is designed to reduce unsupported answers through evidence-based retrieval and checking.
 
 ## Key Features
 
-### 1. PDF Document Ingestion
-- Extracts text from university lecture PDFs.
-- Processes and splits documents into smaller text chunks.
-- Preserves document source and page metadata.
-- Generates embeddings for document chunks.
-
-### 2. Semantic Document Retrieval
-- Converts student questions into embeddings.
-- Searches for relevant lecture content.
-- Retrieves candidate documents using ChromaDB.
-
-### 3. Cross-Encoder Reranking
-- Uses a Cross-Encoder model to evaluate query-document relevance.
-- Reranks retrieved documents.
-- Selects the most relevant evidence for answer generation.
-
-### 4. Retrieval-Augmented Generation (RAG)
-- Uses retrieved lecture content as context.
-- Generates answers using a locally hosted LLM.
-- Grounds responses in available lecture materials.
-- Provides supporting document and page references.
-
-### 5. Corrective RAG
-- Evaluates the relevance and sufficiency of retrieved evidence.
-- Identifies whether a question is fully supported, partially supported or unsupported.
-- Uses three evidence classification categories:
-
-| Classification | Description |
-|---|---|
-| SUFFICIENT | Retrieved evidence supports the question. |
-| PARTIAL | Retrieved evidence supports only part of the question. |
-| INSUFFICIENT | Retrieved evidence does not adequately support the question. |
-
-### 6. Evaluation Framework
-- Evaluates answerable questions.
-- Evaluates unanswerable questions.
-- Evaluates partial-evidence questions.
-- Measures retrieval and classification performance.
-- Generates evaluation results in CSV and JSON formats.
-
----
+- **PDF document ingestion** – extracts and processes university lecture materials.
+- **Semantic search** – retrieves relevant document passages using vector embeddings.
+- **Multi-query retrieval** – generates alternative queries to improve retrieval coverage.
+- **Cross-Encoder reranking** – reorders retrieved passages according to relevance.
+- **Corrective RAG evidence checking** – classifies retrieved evidence as SUFFICIENT, PARTIAL, or INSUFFICIENT.
+- **Grounded answer generation** – generates responses using retrieved lecture content.
+- **Local AI processing** – uses Ollama models for local language-model inference and embeddings.
+- **Streamlit interface** – provides an interactive interface for students.
 
 ## System Architecture
 
-The system follows a Retrieval-Augmented Generation workflow.
-
 ```text
-             Student Question
-                    |
-                    v
-          Question Embedding
-                    |
-                    v
-          Semantic Retrieval
-                    |
-                    v
-               ChromaDB
-                    |
-                    v
-          Retrieved Documents
-                    |
-                    v
-          Cross-Encoder Reranking
-                    |
-                    v
-           Evidence Evaluation
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-      SUFFICIENT  PARTIAL  INSUFFICIENT
-          |         |         |
-          v         v         v
-       Generate  Generate   No unsupported
-        Answer    Answer       answer
-          |         |
-          +----+----+
-               |
-               v
-        Student Response
+University Lecture PDFs
+          |
+          v
+    Document Ingestion
+          |
+          v
+    Text Extraction
+          |
+          v
+     Text Chunking
+          |
+          v
+    Embedding Model
+          |
+          v
+       ChromaDB
+          |
+          v
+      User Query
+          |
+          v
+    Multi-Query Retrieval
+          |
+          v
+   Cross-Encoder Reranking
+          |
+          v
+    Evidence Sufficiency Check
+          |
+     +----+----------------+
+     |         |           |
+ SUFFICIENT  PARTIAL   INSUFFICIENT
+     |         |           |
+     +---------+           |
+           |               |
+           v               v
+     Answer Generation  Refusal / Guidance
+           |
+           v
+      Student Response
 ```
 
-The evidence checker evaluates retrieved lecture content before the system generates its response.
+## Technology Stack
 
----
-
-## Technologies and Tools
-
-| Technology | Purpose |
+| Component | Technology |
 |---|---|
-| Python | Main programming language |
-| Streamlit | Interactive web application |
-| LangChain | RAG pipeline development |
-| Ollama | Local LLM and embedding model integration |
-| Llama 3.2 (3B) | Answer generation and evidence checking |
-| Qwen3 Embedding (0.6B) | Text embedding generation |
-| ChromaDB | Vector database |
-| Sentence Transformers | Cross-Encoder reranking |
-| PyMuPDF | PDF text extraction |
-| Scikit-learn | Evaluation metrics |
-| VS Code | Development environment |
-| Git and GitHub | Version control and source code management |
+| Programming language | Python 3.12 |
+| User interface | Streamlit |
+| Language model | Llama 3.2 3B |
+| Embedding model | Qwen3 Embedding 0.6B |
+| Vector database | ChromaDB |
+| LLM integration | LangChain |
+| Model runtime | Ollama |
+| Document processing | PyMuPDF |
+| Retrieval reranking | Cross-Encoder |
+| Evaluation | Python, scikit-learn |
 
----
+## Models
 
-## Models Used
+The application uses locally hosted models through Ollama:
 
-### Language Model
-**Llama 3.2 (3B)**
-
-Used for:
-- Generating answers.
-- Evaluating retrieved evidence.
-- Classifying evidence sufficiency.
-
-### Embedding Model
-**Qwen3 Embedding (0.6B)**
-
-Used to:
-- Convert lecture text into vector embeddings.
-- Convert student questions into embeddings.
-- Support semantic document retrieval.
-
-### Reranking Model
-**Cross-Encoder: `cross-encoder/ms-marco-MiniLM-L-6-v2`**
-
-Used to:
-- Evaluate query-document relevance.
-- Rerank retrieved documents.
-- Improve the relevance of selected evidence.
-
----
+- `llama3.2:3b` – response generation.
+- `qwen3-embedding:0.6b` – document and query embeddings.
+- `cross-encoder/ms-marco-MiniLM-L-6-v2` – retrieval reranking.
 
 ## Project Structure
 
@@ -170,239 +98,158 @@ University-RAG-Learning-Assistant/
 ├── ingest.py
 ├── rag_pipeline.py
 ├── test_models.py
-│
 ├── requirements.txt
 ├── README.md
-├── .gitignore
 │
 ├── data/
-│   └── documents/
-│       └── Lecture PDFs (local only)
+│   └── documents/              # Private lecture PDFs (not committed)
 │
-├── vectorstore/
-│   └── ChromaDB files (local only)
+├── vectorstore/                # Local ChromaDB data (not committed)
 │
 └── evaluation/
-    │
     ├── evaluation_dataset.json
     ├── evaluate_retrieval.py
     ├── run_evaluation.py
     ├── validate_dataset.py
     │
-    ├── results/
-    │   └── Generated evaluation results (local only)
-    │
     └── corrective_rag/
         ├── evaluate_corrective_rag.py
-        ├── partial_questions.json
-        └── results/
-            └── Generated evaluation results (local only)
+        └── partial_questions.json
 ```
 
-### Main Files
+## Getting Started
 
-| File | Description |
-|---|---|
-| `app.py` | Streamlit application and user interface |
-| `ingest.py` | PDF extraction, text splitting and vector database ingestion |
-| `rag_pipeline.py` | Core RAG pipeline, retrieval, reranking and evidence evaluation |
-| `test_models.py` | Local model testing |
-| `requirements.txt` | Python dependencies |
-| `evaluation_dataset.json` | Main evaluation question dataset |
-| `evaluate_retrieval.py` | Retrieval evaluation |
-| `run_evaluation.py` | Retrieval evaluation execution |
-| `validate_dataset.py` | Evaluation dataset validation |
-| `evaluate_corrective_rag.py` | Corrective RAG evaluation |
-| `partial_questions.json` | Partial-evidence evaluation questions |
+### 1. Prerequisites
 
----
-
-## Installation and Setup
-
-### Prerequisites
-
-Before running the project, install:
+Install the following:
 
 - Python 3.12
 - Git
 - Ollama
-- Visual Studio Code
+- Visual Studio Code (recommended)
 
-### 1. Clone the Repository
+### 2. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-
+git clone https://github.com/DharmathilakaRCC/University-RAG-Learning-Assistant.git
 cd University-RAG-Learning-Assistant
 ```
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with the actual repository URL.
+### 3. Create a virtual environment
 
-### 2. Create a Virtual Environment
+On Windows PowerShell:
 
-```bash
+```powershell
 python -m venv venv
 ```
 
-Activate it on Windows PowerShell:
+Activate it:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+If PowerShell blocks script execution, use the following command for the current terminal session:
 
-```bash
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate the environment again.
+
+### 4. Install dependencies
+
+```powershell
 pip install -r requirements.txt
 ```
 
-### 4. Install Ollama Models
+### 5. Download the required Ollama models
 
-Download Ollama:
+Start Ollama, then run:
 
-https://ollama.com/
-
-Pull the required models:
-
-```bash
+```powershell
 ollama pull llama3.2:3b
-```
-
-```bash
 ollama pull qwen3-embedding:0.6b
 ```
 
-### 5. Add Lecture Documents
+The Cross-Encoder model is downloaded through its model library when first loaded.
 
-Place the permitted lecture PDF files inside:
+### 6. Add lecture documents
+
+Place your authorised lecture PDF files inside:
 
 ```text
 data/documents/
 ```
 
-The lecture documents are not included in this public repository.
+The lecture PDFs and their extracted vector database are intentionally excluded from this public repository.
 
-### 6. Build the Vector Database
+### 7. Process lecture documents
 
-Run the document ingestion script:
-
-```bash
+```powershell
 python ingest.py
 ```
 
-This extracts lecture text, splits it into chunks, generates embeddings and stores the documents in ChromaDB.
+### 8. Run the application
 
-### 7. Run the Application
-
-```bash
+```powershell
 streamlit run app.py
 ```
 
-The Streamlit application will open in your browser.
+The application should open in your browser.
 
----
+## Evaluation
 
-## Evaluation Framework
+The Corrective RAG implementation was evaluated using a dataset of **75 questions**:
 
-The project includes a dedicated evaluation framework to assess document retrieval and Corrective RAG evidence classification.
+- 60 answerable questions.
+- 10 partial-evidence questions.
+- 5 unanswerable questions.
 
-### Evaluation Categories
+### Experiment 2 results
 
-| Category | Number of Questions |
+| Evaluation measure | Result |
 |---|---:|
-| Answerable | 60 |
-| Unanswerable | 5 |
-| Partial-evidence | 10 |
-| **Total** | **75** |
+| Total questions | 75 |
+| Eligible for classification | 73 |
+| Valid classifications | 73 |
+| Retrieval failures | 2 |
+| Gold evidence retrieval rate | 97.14% |
+| Valid classification accuracy | 26.03% |
+| End-to-end accuracy | 25.33% |
 
-### Retrieval Evaluation Metrics
+### Classification performance
 
-- Precision@K
-- Recall@K
-- Hit Rate@K
-- Mean Reciprocal Rank (MRR)
+| Question category | Correct predictions | Accuracy |
+|---|---:|---:|
+| Answerable | 4 / 58 | 6.90% |
+| Partial evidence | 10 / 10 | 100% |
+| Unanswerable | 5 / 5 | 100% |
 
-### Classification Evaluation Metrics
+### Interpretation
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-- Classification Report
+The experiment achieved a 97.14% gold evidence retrieval rate, indicating that the retrieval pipeline located the annotated supporting evidence for most evaluated questions.
 
-### Run Retrieval Evaluation
+However, the evidence sufficiency classifier struggled to distinguish fully sufficient evidence from partially sufficient evidence. It classified many answerable questions as PARTIAL.
 
-```bash
-python evaluation/run_evaluation.py
-```
+This demonstrates that strong retrieval performance does not automatically guarantee accurate evidence assessment or answer generation. Further calibration and evaluation of the evidence-checking component are required.
 
-### Run Corrective RAG Evaluation
+## Limitations and Future Improvements
 
-```bash
-python evaluation/corrective_rag/evaluate_corrective_rag.py
-```
+- Improve the distinction between SUFFICIENT and PARTIAL evidence.
+- Investigate the remaining retrieval failures.
+- Expand and diversify the evaluation dataset.
+- Evaluate generated answers for factual correctness and faithfulness to lecture sources.
+- Improve source attribution and citation presentation.
+- Test performance across different lecture formats and document structures.
 
-The evaluation scripts produce detailed CSV and JSON results in their respective results directories.
+## Privacy and Responsible Use
 
----
+The application is designed to process lecture materials locally using Ollama. Users should only add documents they are authorised to use.
 
-## Development Progress
+Private lecture PDFs, generated vector databases, credentials and local environment files should not be committed to the public repository.
 
-The project is being developed incrementally.
-
-- [x] Project environment setup
-- [x] Streamlit application development
-- [x] PDF document ingestion
-- [x] Text extraction and chunking
-- [x] Qwen embedding integration
-- [x] ChromaDB integration
-- [x] Semantic document retrieval
-- [x] Cross-Encoder reranking
-- [x] Evidence relevance checking
-- [x] Retrieval evaluation dataset
-- [x] Retrieval evaluation framework
-- [x] Corrective RAG evaluation dataset
-- [x] Corrective RAG evaluation framework
-- [ ] Complete Corrective RAG evaluation
-- [ ] Analyse and interpret evaluation results
-- [ ] Improve evidence classification performance
-- [ ] Final system testing and documentation
-
----
-
-## Future Improvements
-
-Potential future enhancements include:
-
-- Improving partial-evidence detection.
-- Optimizing retrieval and reranking performance.
-- Improving answer quality and source attribution.
-- Expanding the evaluation dataset.
-- Adding conversation history.
-- Improving the Streamlit user interface.
-- Supporting additional document formats.
-- Evaluating different embedding models and LLMs.
-
----
-
-## Repository Information
-
-**Project:** University AI Learning Assistant
-
-**Domain:** Artificial Intelligence / Natural Language Processing
-
-**Main Approach:** Retrieval-Augmented Generation and Corrective RAG
-
-**Development Language:** Python
-
-**Interface:** Streamlit
-
-**Model Runtime:** Ollama
-
-**Version Control:** Git and GitHub
-
----
+The system is intended as a learning-support tool. Students should verify important information against their original lecture materials.
 
 ## Author
 
@@ -410,10 +257,8 @@ Potential future enhancements include:
 
 BSc (Hons) Data Science Undergraduate
 
-GitHub: https://github.com/DharmathilakaRCC
-
-LinkedIn: https://www.linkedin.com/in/chandalee-dharmathilaka-9699642b1
+GitHub: [DharmathilakaRCC](https://github.com/DharmathilakaRCC)
 
 ---
 
-*This project is developed as part of university academic work, exploring the application of Large Language Models and Retrieval-Augmented Generation in educational environments.*
+*Developed as an individual academic project for PUSL3205 – Large Language Models and Generative AI.*

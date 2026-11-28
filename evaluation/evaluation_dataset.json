@@ -588,7 +588,7 @@
   "question": "What are the four main components of an AI agent?",
   "expected_answer": "The four components are Perceive, Reason, Act and Remember. Perceive receives observations, Reason decides the next action, Act executes actions and Remember stores short-term or long-term information.",
   "source_document": "Week 6.pdf",
-  "source_pages": [5],
+  "source_pages": [4],
   "question_type": "factual",
   "difficulty": "easy",
   "answerable": true

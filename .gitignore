@@ -1,36 +1,81 @@
-@'
+
+# ==========================================
 # Python
+# ==========================================
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyd
+*.so
 
-# Virtual environments
+# ==========================================
+# Virtual Environments
+# ==========================================
 venv/
 .venv/
 env/
+ENV/
 
-# Private lecture materials
+# ==========================================
+# Private Lecture Materials
+# ==========================================
 data/documents/
 *.pdf
 
-# ChromaDB
+# ==========================================
+# ChromaDB Vector Database
+# ==========================================
 vectorstore/
+chroma_db/
 
-# Evaluation outputs
+# ==========================================
+# Evaluation Outputs
+# ==========================================
 evaluation/results/
 evaluation/corrective_rag/results/
+evaluation/corrective_rag/experiment_2/
 
-# Credentials
+# ==========================================
+# Credentials and Secrets
+# ==========================================
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 credentials.json
 token.pickle
+*.pem
+*.key
 
-# IDE and operating system
+# ==========================================
+# IDE and Editor Files
+# ==========================================
 .vscode/
 .idea/
+*.code-workspace
+
+# ==========================================
+# Operating System Files
+# ==========================================
 .DS_Store
 Thumbs.db
-'@ | Set-Content -Encoding UTF8 .gitignore
+desktop.ini
+
+# ==========================================
+# Logs and Temporary Files
+# ==========================================
+*.log
+*.tmp
+*.temp
+
+# ==========================================
+# Jupyter Notebook Checkpoints
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Build and Distribution
+# ==========================================
+build/
+dist/
+*.egg-info/
